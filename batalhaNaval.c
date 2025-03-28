@@ -1,40 +1,66 @@
-#include <stdio.h>
+#include<stdio.h>
+ 
+#define colunas 10
+#define linhas 10
+#define mar 0
+#define navio 3
 
-// Desafio Batalha Naval - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de Batalha Naval.
-// Siga os comentários para implementar cada parte do desafio.
+int main (){
 
-int main() {
-    // Nível Novato - Posicionamento dos Navios
-    // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
-    // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
-    // Sugestão: Utilize `printf` para exibir as coordenadas de cada parte dos navios.
+int tabela [linhas][colunas];
+ 
+//Iniciando o Tabuleiro com o Mar(Agua) 
 
-    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
-    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
-    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
-    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
+for (int i = 0; i <linhas; i++)
+{ for ( int j = 0; j <colunas; j++)
+{ tabela[i][j]= mar ;}}
 
-    // Nível Mestre - Habilidades Especiais com Matrizes
-    // Sugestão: Crie matrizes para representar habilidades especiais como cone, cruz, e octaedro.
-    // Sugestão: Utilize estruturas de repetição aninhadas para preencher as áreas afetadas por essas habilidades no tabuleiro.
-    // Sugestão: Exiba o tabuleiro com as áreas afetadas, utilizando 0 para áreas não afetadas e 1 para áreas atingidas.
+// Posicionando o navio na Vertical
+int navioVertical = 2;   //linha aonde o navio vai está.
+int navioverticalC= 1 ;  // Posição na coluna que o navio estará localizado.
+int TamanhoVertical= 3;  // Tamanho do navio .
 
-    // Exemplos de exibição das habilidades:
-    // Exemplo para habilidade em cone:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 1 1 1 1 1
-    
-    // Exemplo para habilidade em octaedro:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 0 0 1 0 0
+for (int i =navioVertical ; i < navioVertical + TamanhoVertical; i++)
+{tabela[i][navioverticalC] = navio;} 
+ 
+ // Posicionando o navio na diagonal.
 
-    // Exemplo para habilidade em cruz:
-    // 0 0 1 0 0
-    // 1 1 1 1 1
-    // 0 0 1 0 0
+ int navioDiag = 3 ;     // Linha aonde o navio vai inicia .
+ int navioColuna = 9 ;  // Coluna aonde o navio vai está.
+int tamanhoNavio = 3;   // Tamanho do Navio.
 
-    return 0;
+for (int i = navioDiag ; i <navioDiag + tamanhoNavio; i++)
+{tabela[i][navioColuna]= navio;}
+
+// Posicionando o navio na horizontal.
+
+int Naviohori= 1; //Linha de posicionamento do navio.
+int Navioc = 5;   // Coluna de localização.
+int TamanhoN= 3 ; // Tamanho Navio.
+
+for (int i = Naviohori; i <Naviohori + tamanhoNavio; i++)
+{tabela[i][TamanhoN]= navio; }
+
+  // Posiconanodo o navio no centro .
+
+  int naviocentro= 5 ; //Linha de posicionamento do navio.
+  int navioCl = 5;   // Coluna de localização.
+  int TamanhoNavio= 3 ; // Tamanho Navio.
+  for (int i = naviocentro; i <naviocentro + TamanhoNavio; i++)
+  {tabela[i][TamanhoNavio]= navio; }
+
+
+ //Imprimindo o tabuleiro. 
+
+ printf("1 2 3 4 5 6 7 8 9 10 \n");
+ for (int i = 0; i < linhas; i++) {
+     printf("%d ", i);
+     for (int j = 0; j < colunas; j++) {
+         printf("%d ", tabela[i][j]);
+     }
+     printf("\n");
+ }
+
+
+    return 0 ;
 }
