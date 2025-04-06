@@ -1,40 +1,107 @@
 #include <stdio.h>
+#include <stdbool.h>
 
-// Desafio Batalha Naval - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de Batalha Naval.
-// Siga os comentários para implementar cada parte do desafio.
+#define TAMANHO_TABULEIRO 10
+#define AGUA 0
+#define NAVIO 3
+
+void tabuleiro(int tabuleiro[TAMANHO_TABULEIRO][TAMANHO_TABULEIRO]) {
+    char line[10] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'};
+    printf(" TABULEIRO BATALHA NAVAL \n");
+    printf("  ");
+    for (int j = 0; j < 10; j++) {
+        printf("%c ", line[j]); // Imprime os números das colunas
+    }
+    printf("\n"); // Pula uma linha para começar a imprimir o tabuleiro
+    
+    for (int i = 0; i < 10; i++) {
+        printf("%2d ", i + 1); // Imprime os números das linhas começando em 1
+        for (int j = 0; j < 10; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+}
 
 int main() {
-    // Nível Novato - Posicionamento dos Navios
-    // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
-    // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
-    // Sugestão: Utilize `printf` para exibir as coordenadas de cada parte dos navios.
-
-    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
-    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
-    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
-    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
-
-    // Nível Mestre - Habilidades Especiais com Matrizes
-    // Sugestão: Crie matrizes para representar habilidades especiais como cone, cruz, e octaedro.
-    // Sugestão: Utilize estruturas de repetição aninhadas para preencher as áreas afetadas por essas habilidades no tabuleiro.
-    // Sugestão: Exiba o tabuleiro com as áreas afetadas, utilizando 0 para áreas não afetadas e 1 para áreas atingidas.
-
-    // Exemplos de exibição das habilidades:
-    // Exemplo para habilidade em cone:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 1 1 1 1 1
+    int naval_battle[10][10] = {AGUA}; // Inicializa o tabuleiro com 0 (água)
     
-    // Exemplo para habilidade em octaedro:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 0 0 1 0 0
+    // Inicializando os navios base com 3 (navio)
+    for (int i = 4; i < 5; i++) {
+        for (int j = 6; j < 9; j++) {
+            if (i >= 0 && i < TAMANHO_TABULEIRO && j >= 0 && j < TAMANHO_TABULEIRO) {
+                naval_battle[i][j] = NAVIO;
+        } 
+      }  
+      
+      for (int i = 8; i < 9; i++) {
+        for (int j = 2; j < 5; j++) {
+            if (i >= 0 && i < TAMANHO_TABULEIRO && j >= 0 && j < TAMANHO_TABULEIRO) {
+              naval_battle[i][j] = NAVIO;
+        } 
+      }  
 
-    // Exemplo para habilidade em cruz:
-    // 0 0 1 0 0
-    // 1 1 1 1 1
-    // 0 0 1 0 0
+    for (int i = 0; i < 3; i++) {
+        naval_battle[i][i] = NAVIO;
+    }
+    for (int i = 6; i < 9; i++) {
+        naval_battle[i][i] = NAVIO;
+    }
+        
+    // Áreas de habilidade
+    int cone_column = 3;
+    for (int i = cone_column - cone_column; i < cone_column; i++) {
+        for (int j = cone_column - i; j <= cone_column + i; j++) {
+            if (i >= 0 && i < TAMANHO_TABULEIRO && j >= 0 && j < TAMANHO_TABULEIRO) {
+                if (naval_battle[i][j] == NAVIO) {
+                    naval_battle[i][j] = 5; // Marca o navio atingido
+                } else {
+                    naval_battle[i][j] = 1; // Marca a área atingida
+                }
+            }
+        }
+    }
 
+    int cruz_coluna = 5;
+    for (int i = cruz_coluna; i < cruz_coluna + 4; i++) {
+        if (i >= 0 && i < TAMANHO_TABULEIRO && cruz_coluna >= 0 && cruz_coluna < TAMANHO_TABULEIRO) {
+            naval_battle[i][cruz_coluna] = 1;
+        }
+    }
+    for (int x = cruz_coluna + 1; x == cruz_coluna + 1; x++) {
+        for (int j = cruz_coluna - x + 4; j <= cruz_coluna + x - 4; j++) {
+            if (j >= 0 && j < TAMANHO_TABULEIRO && x >= 0 && x < TAMANHO_TABULEIRO) {
+                if (naval_battle[x][j] == NAVIO) {
+                    naval_battle[x][j] = 5; // Marca o navio atingido
+                } else {
+                    naval_battle[x][j] = 1; // Marca a área atingida
+                }
+            }
+        }
+    }
+
+    int octaedro_coluna = 8;
+    for (int i = octaedro_coluna - 6; i < octaedro_coluna - 3; i++) {
+        if (i >= 0 && i < TAMANHO_TABULEIRO && octaedro_coluna >= 0 && octaedro_coluna < TAMANHO_TABULEIRO) {
+            naval_battle[i][octaedro_coluna] = 1;
+        }
+    }
+    for (int x = octaedro_coluna - 5; x == octaedro_coluna - 5; x++) {
+        for (int y = octaedro_coluna - 1; y <= octaedro_coluna + 1; y++) {
+            if (y >= 0 && y < TAMANHO_TABULEIRO && x >= 0 && x < TAMANHO_TABULEIRO) {
+                if (naval_battle[x][y] == NAVIO) {
+                naval_battle[x][y] = 5;
+            } 
+            else {
+                naval_battle[x][y] = 1;
+            }
+        }
+    }
+}
+
+
+    // Chama a função para imprimir o tabuleiro
+    tabuleiro(naval_battle);
+    
     return 0;
 }
