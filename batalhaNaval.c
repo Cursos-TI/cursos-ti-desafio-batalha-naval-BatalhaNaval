@@ -1,29 +1,40 @@
 #include <stdio.h>
 
 int main() {
-    int linhas = 5;
-    int colunas = 5;
+    int tamanho = 10;
 
-    int tabuleiro[5][5] = {0};
+    int tabuleiro[10][10] = {0};
 
-    int navioVerticalX = 1;
-    int navioVerticalY = 0;
-    int tamanhoNavioVertical = 3;
-
-    int navioHorizontalX = 4;
-    int navioHorizontalY = 2;
-    int tamanhoNavioHorizontal = 3;
-
-    printf("Coordenadas do Navio Vertical:\n");
-    for(int i = 0; i < tamanhoNavioVertical; i++) {
-        tabuleiro[navioVerticalY + i][navioVerticalX] = 1; 
-        printf("(%d, %d)\n", navioVerticalY + i, navioVerticalX);
+    int linhaNavio1 = 2;
+    int colunaNavio1 = 0;
+    int tamanhoNavio1 = 4;
+    for (int i = 0; i < tamanhoNavio1; i++) {
+        tabuleiro[linhaNavio1][colunaNavio1 + i] = 3;
     }
 
-    printf("\nCoordenadas do Navio Horizontal:\n");
-    for(int i = 0; i < tamanhoNavioHorizontal; i++) {
-        tabuleiro[navioHorizontalX][navioHorizontalY + i] = 1; 
-        printf("(%d, %d)\n", navioHorizontalX, navioHorizontalY + i);
+    int linhaNavio2 = 5;
+    int colunaNavio2 = 7;
+    int tamanhoNavio2 = 4;
+    for (int i = 0; i < tamanhoNavio2; i++) {
+        tabuleiro[linhaNavio2 + i][colunaNavio2] = 3;
+    }
+
+    int tamanhoNavio3 = 4;
+    for (int i = 0; i < tamanhoNavio3; i++) {
+        tabuleiro[i][i] = 3;
+    }
+
+    int tamanhoNavio4 = 4;
+    for (int i = 0; i < tamanhoNavio4; i++) {
+        tabuleiro[i][9 - i] = 3;
+    }
+
+    printf("Tabuleiro de Batalha Naval:\n\n");
+    for (int i = 0; i < tamanho; i++) {
+        for (int j = 0; j < tamanho; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
     }
 
     return 0;
