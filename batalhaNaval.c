@@ -1,41 +1,85 @@
 #include <stdio.h>
 
-int main() {
-    int tamanho = 10;
+#define TAM 5 
 
-    int tabuleiro[10][10] = {0};
-
-    int linhaNavio1 = 2;
-    int colunaNavio1 = 0;
-    int tamanhoNavio1 = 4;
-    for (int i = 0; i < tamanhoNavio1; i++) {
-        tabuleiro[linhaNavio1][colunaNavio1 + i] = 3;
-    }
-
-    int linhaNavio2 = 5;
-    int colunaNavio2 = 7;
-    int tamanhoNavio2 = 4;
-    for (int i = 0; i < tamanhoNavio2; i++) {
-        tabuleiro[linhaNavio2 + i][colunaNavio2] = 3;
-    }
-
-    int tamanhoNavio3 = 4;
-    for (int i = 0; i < tamanhoNavio3; i++) {
-        tabuleiro[i][i] = 3;
-    }
-
-    int tamanhoNavio4 = 4;
-    for (int i = 0; i < tamanhoNavio4; i++) {
-        tabuleiro[i][9 - i] = 3;
-    }
-
-    printf("Tabuleiro de Batalha Naval:\n\n");
-    for (int i = 0; i < tamanho; i++) {
-        for (int j = 0; j < tamanho; j++) {
-            printf("%d ", tabuleiro[i][j]);
+void imprimirMatriz(int matriz[TAM][TAM]) {
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            printf("%d ", matriz[i][j]);
         }
         printf("\n");
     }
+}
+
+void limparMatriz(int matriz[TAM][TAM]) {
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            matriz[i][j] = 0;
+        }
+    }
+}
+
+int main() {
+    int matriz[TAM][TAM];
+    int linha, coluna;
+    int escolha;
+
+    printf("Escolha a habilidade:\n");
+    printf("1 - Cone\n");
+    printf("2 - Cruz\n");
+    printf("3 - Octaedro\n");
+    printf("Digite sua escolha: ");
+    scanf("%d", &escolha);
+
+    printf("Digite a linha central (0 a %d): ", TAM - 1);
+    scanf("%d", &linha);
+    printf("Digite a coluna central (0 a %d): ", TAM - 1);
+    scanf("%d", &coluna);
+
+    limparMatriz(matriz);
+
+    switch (escolha) {
+        case 1:
+            printf("\nHabilidade: Cone\n");
+            if (linha - 2 >= 0) matriz[linha - 2][coluna] = 1;  // Topo
+            if (linha - 1 >= 0) {
+                if (coluna - 1 >= 0) matriz[linha - 1][coluna - 1] = 1;
+                matriz[linha - 1][coluna] = 1;
+                if (coluna + 1 < TAM) matriz[linha - 1][coluna + 1] = 1;
+            }
+            if (linha < TAM) {
+                for (int j = coluna - 2; j <= coluna + 2; j++) {
+                    if (j >= 0 && j < TAM) matriz[linha][j] = 1;
+                }
+            }
+            break;
+
+        case 2:
+            printf("\nHabilidade: Cruz\n");
+            if (linha - 1 >= 0) matriz[linha - 1][coluna] = 1;
+            matriz[linha][coluna] = 1;
+            if (linha + 1 < TAM) matriz[linha + 1][coluna] = 1;
+            for (int j = coluna - 2; j <= coluna + 2; j++) {
+                if (j >= 0 && j < TAM) matriz[linha][j] = 1;
+            }
+            break;
+
+        case 3:
+            printf("\nHabilidade: Octaedro\n");
+            if (linha - 1 >= 0) matriz[linha - 1][coluna] = 1;
+            matriz[linha][coluna] = 1;
+            if (linha + 1 < TAM) matriz[linha + 1][coluna] = 1;
+            if (coluna - 1 >= 0) matriz[linha][coluna - 1] = 1;
+            if (coluna + 1 < TAM) matriz[linha][coluna + 1] = 1;
+            break;
+
+        default:
+            printf("Escolha inválida!\n");
+            return 1;
+    }
+
+    printf("\nResultado:\n");
+    imprimirMatriz(matriz);
 
     return 0;
 }
