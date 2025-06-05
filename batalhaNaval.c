@@ -1,40 +1,85 @@
 #include <stdio.h>
 
-// Desafio Batalha Naval - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de Batalha Naval.
-// Siga os comentários para implementar cada parte do desafio.
+#define TAM 5 
+
+void imprimirMatriz(int matriz[TAM][TAM]) {
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void limparMatriz(int matriz[TAM][TAM]) {
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            matriz[i][j] = 0;
+        }
+    }
+}
 
 int main() {
-    // Nível Novato - Posicionamento dos Navios
-    // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
-    // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
-    // Sugestão: Utilize `printf` para exibir as coordenadas de cada parte dos navios.
+    int matriz[TAM][TAM];
+    int linha, coluna;
+    int escolha;
 
-    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
-    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
-    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
-    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
+    printf("Escolha a habilidade:\n");
+    printf("1 - Cone\n");
+    printf("2 - Cruz\n");
+    printf("3 - Octaedro\n");
+    printf("Digite sua escolha: ");
+    scanf("%d", &escolha);
 
-    // Nível Mestre - Habilidades Especiais com Matrizes
-    // Sugestão: Crie matrizes para representar habilidades especiais como cone, cruz, e octaedro.
-    // Sugestão: Utilize estruturas de repetição aninhadas para preencher as áreas afetadas por essas habilidades no tabuleiro.
-    // Sugestão: Exiba o tabuleiro com as áreas afetadas, utilizando 0 para áreas não afetadas e 1 para áreas atingidas.
+    printf("Digite a linha central (0 a %d): ", TAM - 1);
+    scanf("%d", &linha);
+    printf("Digite a coluna central (0 a %d): ", TAM - 1);
+    scanf("%d", &coluna);
 
-    // Exemplos de exibição das habilidades:
-    // Exemplo para habilidade em cone:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 1 1 1 1 1
-    
-    // Exemplo para habilidade em octaedro:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 0 0 1 0 0
+    limparMatriz(matriz);
 
-    // Exemplo para habilidade em cruz:
-    // 0 0 1 0 0
-    // 1 1 1 1 1
-    // 0 0 1 0 0
+    switch (escolha) {
+        case 1:
+            printf("\nHabilidade: Cone\n");
+            if (linha - 2 >= 0) matriz[linha - 2][coluna] = 1;  // Topo
+            if (linha - 1 >= 0) {
+                if (coluna - 1 >= 0) matriz[linha - 1][coluna - 1] = 1;
+                matriz[linha - 1][coluna] = 1;
+                if (coluna + 1 < TAM) matriz[linha - 1][coluna + 1] = 1;
+            }
+            if (linha < TAM) {
+                for (int j = coluna - 2; j <= coluna + 2; j++) {
+                    if (j >= 0 && j < TAM) matriz[linha][j] = 1;
+                }
+            }
+            break;
+
+        case 2:
+            printf("\nHabilidade: Cruz\n");
+            if (linha - 1 >= 0) matriz[linha - 1][coluna] = 1;
+            matriz[linha][coluna] = 1;
+            if (linha + 1 < TAM) matriz[linha + 1][coluna] = 1;
+            for (int j = coluna - 2; j <= coluna + 2; j++) {
+                if (j >= 0 && j < TAM) matriz[linha][j] = 1;
+            }
+            break;
+
+        case 3:
+            printf("\nHabilidade: Octaedro\n");
+            if (linha - 1 >= 0) matriz[linha - 1][coluna] = 1;
+            matriz[linha][coluna] = 1;
+            if (linha + 1 < TAM) matriz[linha + 1][coluna] = 1;
+            if (coluna - 1 >= 0) matriz[linha][coluna - 1] = 1;
+            if (coluna + 1 < TAM) matriz[linha][coluna + 1] = 1;
+            break;
+
+        default:
+            printf("Escolha inválida!\n");
+            return 1;
+    }
+
+    printf("\nResultado:\n");
+    imprimirMatriz(matriz);
 
     return 0;
 }
