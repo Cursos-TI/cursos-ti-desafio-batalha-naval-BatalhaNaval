@@ -33,6 +33,7 @@ int main() {
 
         int navioArray1 [3] = {3,3,3};
         int navioArray2 [3] = {3,3,3};
+        int navioArray3 [3] = {3,3,3};
 
         ///Posicionamento do navio 1
 
@@ -44,6 +45,10 @@ int main() {
         ///Implementando o navio na horizontal
 
             int linhaH = 2, colH = 4;
+        
+        int linhaNav3 = 1;
+        int colunaNav3 = 1;
+
     for (int k = 0; k < 3; k++) {
         tabuleiro[linhaH][colH + k] = navioArray1[k];
     }
@@ -52,6 +57,14 @@ int main() {
     int linhaV = 5, colV = 7;
     for (int k = 0; k < 3; k++) {
         tabuleiro[linhaV + k][colV] = navioArray2[k];
+    }
+
+    for(int i = 0; i <= 3; i++)
+    {
+        for(int j = 0; j < i; j++)
+        {
+            tabuleiro[linhaNav3 + i][colunaNav3 + i] = navioArray3[j];
+        }
     }
 
         ///Exibe tabuleiro
