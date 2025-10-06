@@ -1,0 +1,28 @@
+
+void nivel_novato() {
+    printf("=== Nível Novato ===\n");
+    int tabuleiro[SIZE_5][SIZE_5] = {0};
+
+    // Navio horizontal (linha 1, colunas 1 a 3)
+    for (int i = 1; i <= 3; i++) {
+        tabuleiro[1][i] = 3;
+        printf("Navio horizontal: (%d, %d)\n", 1, i);
+    }
+
+    // Navio vertical (coluna 0, linhas 2 a 4)
+    for (int i = 2; i <= 4; i++) {
+        tabuleiro[i][0] = 3;
+        printf("Navio vertical: (%d, %d)\n", i, 0);
+    }
+
+    printf("\n");
+}
+
+void imprimir_tabuleiro(int tabuleiro[SIZE_10][SIZE_10], int size) {
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+}
