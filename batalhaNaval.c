@@ -1,40 +1,105 @@
 #include <stdio.h>
 
-// Desafio Batalha Naval - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de Batalha Naval.
-// Siga os comentários para implementar cada parte do desafio.
+#define TAM 10      // tamanho do tabuleiro
+#define NAV 3       // tamanho dos navios
+
+
+int posicaoLivre(int tab[TAM][TAM], int linha, int coluna) {
+    if (tab[linha][coluna] == 3)
+        return 0;
+    return 1;
+}
 
 int main() {
-    // Nível Novato - Posicionamento dos Navios
-    // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
-    // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
-    // Sugestão: Utilize `printf` para exibir as coordenadas de cada parte dos navios.
 
-    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
-    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
-    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
-    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
-
-    // Nível Mestre - Habilidades Especiais com Matrizes
-    // Sugestão: Crie matrizes para representar habilidades especiais como cone, cruz, e octaedro.
-    // Sugestão: Utilize estruturas de repetição aninhadas para preencher as áreas afetadas por essas habilidades no tabuleiro.
-    // Sugestão: Exiba o tabuleiro com as áreas afetadas, utilizando 0 para áreas não afetadas e 1 para áreas atingidas.
-
-    // Exemplos de exibição das habilidades:
-    // Exemplo para habilidade em cone:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 1 1 1 1 1
     
-    // Exemplo para habilidade em octaedro:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 0 0 1 0 0
+    int tabuleiro[TAM][TAM];
 
-    // Exemplo para habilidade em cruz:
-    // 0 0 1 0 0
-    // 1 1 1 1 1
-    // 0 0 1 0 0
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            tabuleiro[i][j] = 0;
+        }
+    }
+
+    
+    int linhaH = 1, colunaH = 2;
+
+    int valido = 1;
+
+    
+    if (colunaH + NAV > TAM)
+        valido = 0;
+
+    
+    for (int i = 0; i < NAV && valido; i++)
+        if (!posicaoLivre(tabuleiro, linhaH, colunaH + i))
+            valido = 0;
+
+    
+    if (valido) {
+        for (int i = 0; i < NAV; i++)
+            tabuleiro[linhaH][colunaH + i] = 3;
+    }
+
+    
+    int linhaV = 5, colunaV = 4;
+
+    valido = 1;
+
+    if (linhaV + NAV > TAM)
+        valido = 0;
+
+    for (int i = 0; i < NAV && valido; i++)
+        if (!posicaoLivre(tabuleiro, linhaV + i, colunaV))
+            valido = 0;
+
+    if (valido) {
+        for (int i = 0; i < NAV; i++)
+            tabuleiro[linhaV + i][colunaV] = 3;
+    }
+
+    
+    int linhaD1 = 0, colunaD1 = 0;
+
+    valido = 1;
+
+    if (linhaD1 + NAV > TAM || colunaD1 + NAV > TAM)
+        valido = 0;
+
+    for (int i = 0; i < NAV && valido; i++)
+        if (!posicaoLivre(tabuleiro, linhaD1 + i, colunaD1 + i))
+            valido = 0;
+
+    if (valido) {
+        for (int i = 0; i < NAV; i++)
+            tabuleiro[linhaD1 + i][colunaD1 + i] = 3;
+    }
+
+    
+    int linhaD2 = 2, colunaD2 = 8;
+
+    valido = 1;
+
+    if (linhaD2 + NAV > TAM || colunaD2 - (NAV - 1) < 0)
+        valido = 0;
+
+    for (int i = 0; i < NAV && valido; i++)
+        if (!posicaoLivre(tabuleiro, linhaD2 + i, colunaD2 - i))
+            valido = 0;
+
+    if (valido) {
+        for (int i = 0; i < NAV; i++)
+            tabuleiro[linhaD2 + i][colunaD2 - i] = 3;
+    }
+
+    printf("\n======= TABULEIRO COMPLETO =======\n\n");
+
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
 
     return 0;
 }
