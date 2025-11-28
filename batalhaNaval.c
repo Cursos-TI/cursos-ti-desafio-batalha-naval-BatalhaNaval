@@ -1,75 +1,57 @@
 #include <stdio.h>
 
 int main() {
-    printf("========== Jogo"\n "Batalha Naval ==========");
+    char linha[10] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'};
+    int coluna[10] = {1,2,3,4,5,6,7,8,9,10};
 
-        int tabuleiro[10][10];
-        int linha, coluna, i;
-    
-        //iniciando o tabuleiro com 0
-        for ( linha = 0; linha < 10; linha++) { 
-            for ( coluna = 0; coluna < 10; coluna++) {
-            tabuleiro[linha][coluna] = 0; 
-            } 
+    int tabuleiro[10][10];
+
+    // Preenchendo o tabuleiro com zeros
+    for (int i = 0; i < 10; i++){
+        for (int j = 0; j < 10; j++) {
+            tabuleiro[i][j] = 0;
         }
-
-    //Definindo os navios
-    int navioHorizontal[3] = {3, 3, 3}; 
-    int navioVertical[3] = {3, 3, 3};
-
-    //Posicionando o navio na posição escolhida
-    //Posição esolhida Horizontal:(3,5), Vertical(2,4)
-    for (i = 0; i < 3; i++) {                //horizontal
-        tabuleiro[3][5 +i] = 3;
-            }
-
-    for(i = 0; i < 3; i++) {                //vertical
-        tabuleiro[2 + i][4] = 3;
-
-    for (linha = 0; linha < 10; linha++) {
-        for(coluna = 0; coluna < 10 coluna++) {
-            print("%d", tabuleiro[linha][coluna]);
-        }
-        print("\n");
     }
-        
+    int navio1[3] = {3, 3, 3};
+    int navio2[3] = {3, 3, 3};
+
+    int linha_navio1 = 2;
+    int coluna_navio1 = 4;
+
+    int linha_navio2 = 5;
+    int coluna_navio2 = 1;
+
+    for (int i = 0; i < 3; i ++) {
+        tabuleiro [linha_navio1][coluna_navio1 + i] = navio1[i];
+
+    }
+
+    for (int i = 0; i < 3; i ++) {
+        tabuleiro [linha_navio2 + i][coluna_navio2] = navio2[i];
+
+    }
+
+    printf("******** Batalha Naval ********\n");
+    printf("________________________________\n");
+
+    // Imprime as colunas
+    printf("   "); // Espaço para alinhar com as letras
+    for (int c = 0; c < 10; c++) {
+        printf("%2d ", coluna[c]);
+    }
+    printf("\n");
+
+   
+
+    // Imprime tabuleiro com letras
+    for (int i = 0; i < 10; i++) {
+        printf("%2d  ", linha[i]);  // Imprime letra da linha
+
+        for (int j = 0; j < 10; j++) {
+            printf("%2d ", tabuleiro[i][j]); // Conteúdo da célula
+        }
+        printf("\n");
+    }
+
     return 0;
 }
-
-
-
-
-
-        
-    // Nível Novato - Posicionamento dos Navios
-    // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
-    // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
-    // Sugestão: Utilize `printf` para exibir as coordenadas de cada parte dos navios.
-
-    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
-    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
-    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
-    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
-
-    // Nível Mestre - Habilidades Especiais com Matrizes
-    // Sugestão: Crie matrizes para representar habilidades especiais como cone, cruz, e octaedro.
-    // Sugestão: Utilize estruturas de repetição aninhadas para preencher as áreas afetadas por essas habilidades no tabuleiro.
-    // Sugestão: Exiba o tabuleiro com as áreas afetadas, utilizando 0 para áreas não afetadas e 1 para áreas atingidas.
-
-    // Exemplos de exibição das habilidades:
-    // Exemplo para habilidade em cone:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 1 1 1 1 1
-    
-    // Exemplo para habilidade em octaedro:
-    // 0 0 1 0 0
-    // 0 1 1 1 0
-    // 0 0 1 0 0
-
-    // Exemplo para habilidade em cruz:
-    // 0 0 1 0 0
-    // 1 1 1 1 1
-    // 0 0 1 0 0
-
-
