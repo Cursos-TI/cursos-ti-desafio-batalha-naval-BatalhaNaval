@@ -1,10 +1,46 @@
 #include <stdio.h>
 
-// Desafio Batalha Naval - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de Batalha Naval.
-// Siga os comentários para implementar cada parte do desafio.
-
 int main() {
+    printf("========== Jogo"\n "Batalha Naval ==========");
+
+        int tabuleiro[10][10];
+        int linha, coluna, i;
+    
+        //iniciando o tabuleiro com 0
+        for ( linha = 0; linha < 10; linha++) { 
+            for ( coluna = 0; coluna < 10; coluna++) {
+            tabuleiro[linha][coluna] = 0; 
+            } 
+        }
+
+    //Definindo os navios
+    int navioHorizontal[3] = {3, 3, 3}; 
+    int navioVertical[3] = {3, 3, 3};
+
+    //Posicionando o navio na posição escolhida
+    //Posição esolhida Horizontal:(3,5), Vertical(2,4)
+    for (i = 0; i < 3; i++) {                //horizontal
+        tabuleiro[3][5 +i] = 3;
+            }
+
+    for(i = 0; i < 3; i++) {                //vertical
+        tabuleiro[2 + i][4] = 3;
+
+    for (linha = 0; linha < 10; linha++) {
+        for(coluna = 0; coluna < 10 coluna++) {
+            print("%d", tabuleiro[linha][coluna]);
+        }
+        print("\n");
+    }
+        
+    return 0;
+}
+
+
+
+
+
+        
     // Nível Novato - Posicionamento dos Navios
     // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
     // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
@@ -36,5 +72,4 @@ int main() {
     // 1 1 1 1 1
     // 0 0 1 0 0
 
-    return 0;
-}
+
